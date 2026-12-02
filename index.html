@@ -1,214 +1,274 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-ground="sand" data-buttons="tonal" data-motion>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kiln GNU/Linux: Debian 13 distribution and Glaze desktop</title>
-<meta name="description" content="Kiln GNU/Linux 26.11 pairs Debian 13 with Glaze, a native Wayland desktop in Rust and GTK4, and a Qt 6 mobile shell.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln GNU/Linux</title>
+<meta name="description" content="Kiln GNU/Linux is a Debian 13 distribution with its own desktop environment, Glaze, plus an early Linux phone shell.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kiln GNU/Linux: Debian 13 distribution and Glaze desktop">
-<meta property="og:description" content="Debian 13 distribution with the Glaze Rust Wayland desktop and Linux mobile shell.">
+<meta property="og:title" content="Kiln GNU/Linux">
+<meta property="og:description" content="A Debian 13 Linux distribution paired with the Glaze desktop and mobile shell.">
 <meta property="og:url" content="https://kiln.mandrusia.tech/">
 <meta property="og:image" content="https://kiln.mandrusia.tech/Linux/assets/desktop.webp">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kiln.mandrusia.tech/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#191917">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..700&family=Chivo+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
 <style>
-:root {
-  --p-bg: #191917; --p-surface: #24231f; --p-ink: #faf9f5; --p-muted: #b5afa8;
-  --p-accent: #d97757; --p-accent-ink: #191917; --p-action: #d97757; --p-action-ink: #191917;
-  --p-inv-bg: #faf9f5; --p-inv-surface: #e8e7e3; --p-inv-ink: #191917; --p-inv-muted: #656562;
-  --p-inv-accent: #191917; --p-inv-accent-ink: #faf9f5; --p-inv-action: #191917; --p-inv-action-ink: #faf9f5;
-  --font-display: "Chivo", system-ui, sans-serif;
-  --font-text: "Chivo", system-ui, sans-serif;
-  --font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-  --ly-scale: 0.96;
-}
-.nav__logo img { height: 26px; width: auto; display: block; }
-.footer-lockup { height: 24px; width: auto; display: block; }
-.hero-visual.frame--photo { background: #141412; }
-.hero-visual .frame__img { object-fit: contain; }
-#projects .frame { height: 420px; background: #141412; }
-#projects .frame .frame__img { object-fit: contain; }
-#stack .panel { --p-h: 420px; }
-.wh-statement { font: var(--display-weight) clamp(24px, 2.3vw, 34px)/1.28 var(--font-display); letter-spacing: -0.02em; max-width: 30ch; margin: var(--s-5) 0 0; }
-@media (max-width: 639px) {
-  .nav__logo img { height: 20px; max-width: 136px; }
-  #projects .frame { height: 240px; }
-  #stack .panel { --p-h: 280px; }
-}
+  :root {
+    --bg: #191917;
+    --panel: #22211e;
+    --panel-alt: #2a2824;
+    --line: #36332e;
+    --ink: #f4f1ea;
+    --muted: #b0a99f;
+    --accent: #d97757;
+    --accent-hover: #e68c6e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; color: var(--accent-hover); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { width: min(980px, calc(100% - 36px)); margin: 0 auto; }
+
+  header {
+    background: #141412;
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+  }
+  .brand { display: inline-flex; align-items: center; }
+  .brand img { height: 24px; width: auto; display: block; }
+  nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  nav a {
+    color: var(--muted);
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 4px;
+  }
+  nav a:hover { color: var(--ink); background: var(--panel); text-decoration: none; }
+  nav a[aria-current="page"] { color: var(--ink); background: var(--panel-alt); }
+
+  .banner {
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    padding: 36px 0;
+  }
+  .banner-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 28px;
+    align-items: center;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .tagline { margin: 0 0 18px; color: var(--muted); font-size: 16px; max-width: 52ch; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #191917;
+  }
+  .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #191917; text-decoration: none; }
+  .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.secondary:hover { border-color: var(--accent); color: var(--accent); background: var(--panel-alt); }
+  .shot {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #141412;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.85fr);
+    gap: 20px;
+    padding: 24px 0 40px;
+    align-items: start;
+  }
+  .col { display: flex; flex-direction: column; gap: 18px; }
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 20px;
+  }
+  .box h2 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .box p { margin: 0 0 11px; color: var(--ink); }
+  .box p:last-child { margin-bottom: 0; }
+  .muted { color: var(--muted); }
+
+  .proj-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .proj-list li { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .proj-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+  .proj-title { font-weight: 600; font-size: 15px; display: inline-block; margin-bottom: 3px; }
+  .proj-desc { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .side-btn {
+    display: block;
+    text-align: center;
+    padding: 9px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .side-btn:hover { background: var(--accent); color: #191917; text-decoration: none; }
+  .links-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; text-align: right; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 18px 0 32px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 780px) {
+    .banner-grid, .layout { grid-template-columns: 1fr; }
+  }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<!-- type: software
-     deal: hero split, nav nav-centre, close close-type, footer footer-dark, rhythm surface-pairs, buttons tonal, mark client-svg
-     moments: word-highlight (#scope) -->
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="Kiln GNU/Linux home"><img src="assets/kiln-lockup.svg" alt="Kiln GNU/Linux"></a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#projects">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Operating system</p>
-              <a href="Linux/">Kiln GNU/Linux<span>Debian 13 base and ISO recipe</span></a>
-              <a href="https://github.com/kilnorg/kiln-apt">kiln-apt<span>APT package repository</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Interfaces</p>
-              <a href="https://glaze.mandrusia.tech/desktop/">GlazeDE<span>Rust and GTK4 Wayland desktop</span></a>
-              <a href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile<span>Qt 6 phone shell and Rust daemons</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#stack">Architecture</a></div>
-      <div class="nav__item"><a class="nav__link" href="#scope">Status</a></div>
-      <div class="nav__item"><a class="nav__link" href="https://github.com/kilnorg">GitHub</a></div>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/" aria-label="Kiln GNU/Linux home"><img src="assets/kiln-lockup.svg" alt="Kiln GNU/Linux"></a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="Linux/">Kiln Linux</a>
+      <a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a>
+      <a href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a>
+      <a href="https://github.com/kilnorg">GitHub</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="Linux/#build">Read build guide</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-text grid hero-split">
-        <div class="hero-copy span-6">
-          <p class="hero-notice">Kiln GNU/Linux 26.11 early beta on Debian 13</p>
-          <h1 id="hero-h">Debian Linux with the Glaze desktop</h1>
-          <p class="t-lead">Kiln pairs Debian 13 system packages with Glaze, a native Wayland desktop in Rust and GTK4, and a companion phone shell in Qt 6.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="Linux/#build">Read build guide<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary" href="https://github.com/kilnorg">Browse repositories</a>
-          </div>
-          <dl class="hero-facts">
-            <div><dt>Base</dt><dd>Debian 13</dd></div>
-            <div><dt>Desktop</dt><dd>Rust and GTK4</dd></div>
-            <div><dt>Primary target</dt><dd>aarch64 QEMU</dd></div>
-          </dl>
-        </div>
-        <div class="hero-visual frame frame--photo span-6 start-7">
-          <img class="frame__img" src="Linux/assets/desktop.webp" alt="Kiln GNU/Linux running the Glaze desktop in QEMU with a terminal showing system details" width="1281" height="866" fetchpriority="high" data-source="client" data-subject="Glaze desktop in QEMU">
-        </div>
+<section class="banner">
+  <div class="wrap banner-grid">
+    <div>
+      <h1>Kiln GNU/Linux</h1>
+      <p class="tagline">A Debian 13 distribution paired with Glaze, our own desktop environment and an early Linux phone shell.</p>
+      <div class="btn-row">
+        <a class="btn" href="Linux/">Open Kiln Linux</a>
+        <a class="btn secondary" href="https://github.com/kilnorg">View GitHub</a>
       </div>
     </div>
-  </section>
-
-  <section class="section ground-surface" id="projects" aria-labelledby="projects-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="projects-h">Active kilnorg repositories</h2>
-        <p class="measure">Each layer lives in its own repository so the desktop, phone shell, and package mirror build independently.</p>
-      </div>
-      <div class="grid grid--top">
-        <ul class="rows span-5">
-          <li><span class="rows__name"><a class="link" href="Linux/">Kiln GNU/Linux</a></span><span class="rows__value">Debian 13 live ISO recipe</span></li>
-          <li><span class="rows__name"><a class="link" href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a></span><span class="rows__value">Rust and GTK4 desktop</span></li>
-          <li><span class="rows__name"><a class="link" href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a></span><span class="rows__value">Qt 6 phone shell</span></li>
-          <li><span class="rows__name"><a class="link" href="https://github.com/kilnorg/kiln-apt">kiln-apt</a></span><span class="rows__value">APT package repository</span></li>
-          <li><span class="rows__name"><a class="link" href="https://github.com/kilnorg/TilesDE">TilesDE</a></span><span class="rows__value">Qt 6 tile shell prototype</span></li>
-        </ul>
-        <div class="frame frame--photo span-6 start-7">
-          <a class="m-zoom" href="Linux/#desktop"><img class="frame__img" src="Linux/assets/applications.webp" alt="Glaze Start menu showing an alphabetical app list and pinned terracotta tiles" width="1280" height="865" loading="lazy"></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="stack" aria-labelledby="stack-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="stack-h">How the distribution and shells connect</h2>
-      </div>
-      <div class="grid grid--top">
-        <div class="span-5 stack-5">
-          <p>Debian 13 supplies the Linux kernel, core utilities, and security updates. Kiln adds the <code>kiln-base</code> release package, the <code>kiln-apt</code> repository, and themed forks of core apps.</p>
-          <p>GlazeDE compiles as 15 Rust crates plus two GTK4 apps. Glaze Mobile runs Rust daemons under a Qt 6 shell and hands off to GlazeDE when docked.</p>
-          <ul class="rows">
-            <li><span class="rows__name">Desktop license</span><span class="rows__value">MIT or Apache-2.0</span></li>
-            <li><span class="rows__name">Bundled apps</span><span class="rows__value">Upstream GPL</span></li>
-            <li><span class="rows__name">Compositor path</span><span class="rows__value">Sway fallback to Smithay</span></li>
-          </ul>
-        </div>
-        <div class="span-6 start-7">
-          <div class="panel">
-            <div class="dg" data-diagram><script type="application/json">{"layout":"hub","ground":"dots","alt":"Architecture hub connecting Debian 13 and kilnorg repositories","center":{"label":"Kiln 26.11","icon":"text:K"},"spokes":[{"label":"GlazeDE","icon":"text:GD"},{"label":"kiln-apps","icon":"text:KA"},{"label":"kiln-apt","icon":"text:AP"},{"label":"Glaze Mobile","icon":"text:GM"},{"label":"Smithay","icon":"text:SM"},{"label":"kiln-base","icon":"text:KB"}]}</script></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="scope" data-moment="word-highlight" aria-labelledby="scope-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="scope-h">Kiln release status</h2>
-      </div>
-      <p class="wh-statement" data-wh>Kiln 26.11 is an early beta tested on aarch64 in QEMU. The x86_64 live ISO recipe builds from source, and real hardware verification is still ahead.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Build Kiln 26.11 from source</h2>
-        <p>Start with the live-build recipe in the kiln-gnu-linux repository.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="Linux/#build">Read build guide<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top" aria-label="Kiln GNU/Linux home"><img class="footer-lockup" src="assets/kiln-lockup.svg" alt="Kiln GNU/Linux"></a>
-          <p class="footer__lede">Debian 13 distribution and Glaze Wayland desktop.</p>
-        </div>
-        <div class="span-2 start-7 footer__col"><h3>Sites</h3><ul><li><a href="Linux/">Kiln Linux</a></li><li><a href="https://glaze.mandrusia.tech/">Glaze</a></li><li><a href="https://flow.mandrusia.tech/">FlowDE</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Repositories</h3><ul><li><a href="https://github.com/kilnorg/kiln-gnu-linux">kiln-gnu-linux</a></li><li><a href="https://github.com/kilnorg/GlazeDE">GlazeDE</a></li><li><a href="https://github.com/kilnorg/Glaze-mobile">Glaze-mobile</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Packages</h3><ul><li><a href="https://github.com/kilnorg/kiln-apt">kiln-apt</a></li><li><a href="https://github.com/kilnorg">GitHub org</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Kiln GNU/Linux</span>
-      </div>
+    <div class="shot">
+      <img src="Linux/assets/desktop.webp" alt="Kiln GNU/Linux running the Glaze desktop in QEMU" width="1281" height="866">
     </div>
   </div>
-</footer>
+</section>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
+<main class="wrap layout">
+  <div class="col">
+    <section class="box">
+      <h2>About</h2>
+      <p>Kiln is a small open-source project building a Debian-based Linux distribution and its own desktop environment, Glaze. Debian handles the kernel, system packages, and security updates, while we focus on the desktop, default apps, and visual design.</p>
+      <p>Everything is developed in the open under the <a href="https://github.com/kilnorg">kilnorg</a> GitHub organisation. If you run into bugs or want to try building an image yourself, issues and pull requests are welcome.</p>
+    </section>
+
+    <section class="box">
+      <h2>Projects</h2>
+      <ul class="proj-list">
+        <li>
+          <a class="proj-title" href="Linux/">Kiln GNU/Linux 26.11</a>
+          <p class="proj-desc">Our Debian 13 distribution with Glaze preinstalled, themed everyday apps (Files, Terminal, Text, Calculator, Monitor, Viewer, Kiln Store), and a live ISO build recipe.</p>
+        </li>
+        <li>
+          <a class="proj-title" href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a>
+          <p class="proj-desc">A native Wayland desktop with a familiar bottom taskbar, Start menu, and Settings app, styled in our warm flat Clay palette.</p>
+        </li>
+        <li>
+          <a class="proj-title" href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a>
+          <p class="proj-desc">An early Linux phone shell with a tile Start screen and desktop handover when you plug the phone into an external monitor.</p>
+        </li>
+        <li>
+          <a class="proj-title" href="https://github.com/kilnorg/kiln-apt">kiln-apt</a>
+          <p class="proj-desc">The APT package repository used to distribute Kiln packages and updates.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2>Status</h2>
+      <p>Kiln GNU/Linux is in early beta. Day-to-day development and testing happen in QEMU on ARM64; the x86_64 ISO builds from source, though it has not been widely tested on real hardware yet.</p>
+    </section>
+  </div>
+
+  <aside class="col">
+    <section class="box">
+      <h2>Get Started</h2>
+      <a class="side-btn" href="Linux/">Kiln GNU/Linux 26.11</a>
+      <a class="side-btn" href="https://github.com/kilnorg/kiln-gnu-linux/blob/beta/build/README.md">ISO Build Guide</a>
+      <p class="muted" style="font-size: 13px;">Early beta. Build instructions and source code live on GitHub.</p>
+    </section>
+
+    <section class="box">
+      <h2>At a Glance</h2>
+      <dl class="facts">
+        <dt>Base</dt><dd>Debian 13</dd>
+        <dt>Release</dt><dd>26.11 (beta)</dd>
+        <dt>Desktop</dt><dd>GlazeDE</dd>
+        <dt>License</dt><dd>MIT / Apache-2.0 / GPL</dd>
+      </dl>
+    </section>
+
+    <section class="box">
+      <h2>Links</h2>
+      <ul class="links-list">
+        <li><a href="https://github.com/kilnorg/kiln-gnu-linux">kiln-gnu-linux repository</a></li>
+        <li><a href="https://github.com/kilnorg/GlazeDE">GlazeDE repository</a></li>
+        <li><a href="https://github.com/kilnorg/Glaze-mobile">Glaze Mobile repository</a></li>
+        <li><a href="https://glaze.mandrusia.tech/">glaze.mandrusia.tech</a></li>
+        <li><a href="https://flow.mandrusia.tech/">flow.mandrusia.tech</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Kiln GNU/Linux. Based on Debian; not affiliated with the Debian Project.</span>
+    <span><a href="https://github.com/kilnorg">GitHub</a></span>
+  </div>
+</footer>
 </body>
 </html>
