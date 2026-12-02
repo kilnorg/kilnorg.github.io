@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiln GNU/Linux</title>
-<meta name="description" content="Kiln GNU/Linux is a Debian 13 distribution with its own desktop environment, Glaze, plus an early Linux phone shell.">
+<meta name="description" content="Kiln GNU/Linux is a Debian 13 distribution paired with the Glaze desktop environment and an early Linux phone shell.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kiln GNU/Linux">
 <meta property="og:description" content="A Debian 13 Linux distribution paired with the Glaze desktop and mobile shell.">
@@ -12,158 +12,145 @@
 <meta property="og:image" content="https://kiln.mandrusia.tech/Linux/assets/desktop.webp">
 <link rel="canonical" href="https://kiln.mandrusia.tech/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#191917">
+<meta name="theme-color" content="#171614">
 <style>
   :root {
-    --bg: #191917;
-    --panel: #22211e;
-    --panel-alt: #2a2824;
-    --line: #36332e;
-    --ink: #f4f1ea;
-    --muted: #b0a99f;
+    --bg: #171614;
+    --surface: #21201d;
+    --line: #322f2a;
+    --ink: #f3efe6;
+    --muted: #a8a196;
     --accent: #d97757;
-    --accent-hover: #e68c6e;
+    --accent-hover: #e58c6e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font: 15px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; color: var(--accent-hover); }
+  a:hover { color: var(--accent-hover); text-decoration: underline; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .wrap { width: min(980px, calc(100% - 36px)); margin: 0 auto; }
+  .wrap { width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
 
-  header {
-    background: #141412;
-    border-bottom: 1px solid var(--line);
-  }
+  header { border-bottom: 1px solid var(--line); }
   .topbar {
-    min-height: 58px;
+    min-height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 20px;
     flex-wrap: wrap;
-    padding: 8px 0;
+    padding: 10px 0;
   }
   .brand { display: inline-flex; align-items: center; }
   .brand img { height: 24px; width: auto; display: block; }
-  nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  nav a {
-    color: var(--muted);
-    font-size: 14px;
-    padding: 6px 10px;
-    border-radius: 4px;
-  }
-  nav a:hover { color: var(--ink); background: var(--panel); text-decoration: none; }
-  nav a[aria-current="page"] { color: var(--ink); background: var(--panel-alt); }
+  nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  nav a { color: var(--muted); font-size: 14px; }
+  nav a:hover { color: var(--ink); text-decoration: none; }
+  nav a[aria-current="page"] { color: var(--ink); }
 
-  .banner {
-    border-bottom: 1px solid var(--line);
-    background: var(--panel);
-    padding: 36px 0;
-  }
-  .banner-grid {
+  .hero { padding: 56px 0 48px; }
+  .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 40px;
     align-items: center;
   }
   h1 {
-    margin: 0 0 10px;
-    font-size: clamp(26px, 4vw, 36px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    font-size: clamp(32px, 4.4vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     font-weight: 600;
   }
-  .tagline { margin: 0 0 18px; color: var(--muted); font-size: 16px; max-width: 52ch; }
-  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .lead { margin: 0 0 24px; color: var(--muted); font-size: 17px; max-width: 46ch; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
   .btn {
     display: inline-flex;
     align-items: center;
-    padding: 8px 15px;
-    border-radius: 4px;
+    padding: 10px 18px;
+    border-radius: 3px;
     font-size: 14px;
     font-weight: 500;
-    border: 1px solid var(--accent);
     background: var(--accent);
-    color: #191917;
-  }
-  .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #191917; text-decoration: none; }
-  .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
-  .btn.secondary:hover { border-color: var(--accent); color: var(--accent); background: var(--panel-alt); }
-  .shot {
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow: hidden;
-    background: #141412;
-  }
-  .shot img { display: block; width: 100%; height: auto; }
-
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.85fr);
-    gap: 20px;
-    padding: 24px 0 40px;
-    align-items: start;
-  }
-  .col { display: flex; flex-direction: column; gap: 18px; }
-  .box {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 18px 20px;
-  }
-  .box h2 {
-    margin: 0 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .box p { margin: 0 0 11px; color: var(--ink); }
-  .box p:last-child { margin-bottom: 0; }
-  .muted { color: var(--muted); }
-
-  .proj-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-  .proj-list li { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-  .proj-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-  .proj-title { font-weight: 600; font-size: 15px; display: inline-block; margin-bottom: 3px; }
-  .proj-desc { margin: 0; color: var(--muted); font-size: 14px; }
-
-  .side-btn {
-    display: block;
-    text-align: center;
-    padding: 9px 12px;
+    color: #171614;
     border: 1px solid var(--accent);
-    border-radius: 4px;
-    font-weight: 500;
-    font-size: 14px;
-    margin-bottom: 10px;
-    color: var(--ink);
   }
-  .side-btn:hover { background: var(--accent); color: #191917; text-decoration: none; }
-  .links-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
-  .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
-  .facts dt { color: var(--muted); }
-  .facts dd { margin: 0; text-align: right; }
-
-  footer {
+  .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #171614; text-decoration: none; }
+  .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .meta-row {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding-top: 18px;
     border-top: 1px solid var(--line);
-    padding: 18px 0 32px;
     font-size: 13px;
     color: var(--muted);
   }
-  .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .meta-row strong { display: block; color: var(--ink); font-weight: 500; font-size: 14px; margin-top: 2px; }
+  .shot {
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    background: #11110f;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
 
-  @media (max-width: 780px) {
-    .banner-grid, .layout { grid-template-columns: 1fr; }
+  .band {
+    border-top: 1px solid var(--line);
+    padding: 40px 0;
+  }
+  .band-grid {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px 48px;
+    align-items: start;
+  }
+  .band h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .band p { margin: 0 0 14px; color: var(--muted); max-width: 64ch; }
+  .band p:last-child { margin-bottom: 0; }
+
+  .items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+  }
+  .item {
+    border-top: 2px solid var(--line);
+    padding-top: 14px;
+  }
+  .item:first-child { border-top-color: var(--accent); }
+  .item h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+  .item h3 a { color: var(--ink); }
+  .item h3 a:hover { color: var(--accent); }
+  .item p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 40px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot-links a { color: var(--muted); }
+  .foot-links a:hover { color: var(--accent); }
+
+  @media (max-width: 820px) {
+    .hero-grid, .band-grid, .items { grid-template-columns: 1fr; }
+    .hero { padding: 36px 0 32px; }
+    .band { padding: 30px 0; }
   }
 </style>
 </head>
@@ -181,93 +168,72 @@
   </div>
 </header>
 
-<section class="banner">
-  <div class="wrap banner-grid">
-    <div>
-      <h1>Kiln GNU/Linux</h1>
-      <p class="tagline">A Debian 13 distribution paired with Glaze, our own desktop environment and an early Linux phone shell.</p>
-      <div class="btn-row">
-        <a class="btn" href="Linux/">Open Kiln Linux</a>
-        <a class="btn secondary" href="https://github.com/kilnorg">View GitHub</a>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Kiln GNU/Linux</h1>
+        <p class="lead">A Debian 13 distribution paired with Glaze, our own desktop environment and an early Linux phone shell.</p>
+        <div class="actions">
+          <a class="btn" href="Linux/">Open Kiln Linux</a>
+          <a class="btn secondary" href="https://github.com/kilnorg">View GitHub</a>
+        </div>
+        <div class="meta-row">
+          <div>Base<strong>Debian 13</strong></div>
+          <div>Release<strong>26.11 early beta</strong></div>
+          <div>Desktop<strong>GlazeDE</strong></div>
+        </div>
+      </div>
+      <div class="shot">
+        <img src="Linux/assets/desktop.webp" alt="Kiln GNU/Linux running the Glaze desktop in QEMU" width="1281" height="866">
       </div>
     </div>
-    <div class="shot">
-      <img src="Linux/assets/desktop.webp" alt="Kiln GNU/Linux running the Glaze desktop in QEMU" width="1281" height="866">
-    </div>
-  </div>
-</section>
+  </section>
 
-<main class="wrap layout">
-  <div class="col">
-    <section class="box">
-      <h2>About</h2>
-      <p>Kiln is a small open-source project building a Debian-based Linux distribution and its own desktop environment, Glaze. Debian handles the kernel, system packages, and security updates, while we focus on the desktop, default apps, and visual design.</p>
-      <p>Everything is developed in the open under the <a href="https://github.com/kilnorg">kilnorg</a> GitHub organisation. If you run into bugs or want to try building an image yourself, issues and pull requests are welcome.</p>
-    </section>
-
-    <section class="box">
+  <section class="band">
+    <div class="wrap band-grid">
       <h2>Projects</h2>
-      <ul class="proj-list">
-        <li>
-          <a class="proj-title" href="Linux/">Kiln GNU/Linux 26.11</a>
-          <p class="proj-desc">Our Debian 13 distribution with Glaze preinstalled, themed everyday apps (Files, Terminal, Text, Calculator, Monitor, Viewer, Kiln Store), and a live ISO build recipe.</p>
-        </li>
-        <li>
-          <a class="proj-title" href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a>
-          <p class="proj-desc">A native Wayland desktop with a familiar bottom taskbar, Start menu, and Settings app, styled in our warm flat Clay palette.</p>
-        </li>
-        <li>
-          <a class="proj-title" href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a>
-          <p class="proj-desc">An early Linux phone shell with a tile Start screen and desktop handover when you plug the phone into an external monitor.</p>
-        </li>
-        <li>
-          <a class="proj-title" href="https://github.com/kilnorg/kiln-apt">kiln-apt</a>
-          <p class="proj-desc">The APT package repository used to distribute Kiln packages and updates.</p>
-        </li>
-      </ul>
-    </section>
+      <div class="items">
+        <article class="item">
+          <h3><a href="Linux/">Kiln GNU/Linux 26.11</a></h3>
+          <p>Debian 13 underneath with Glaze preinstalled, themed everyday apps, and a live ISO build recipe.</p>
+        </article>
+        <article class="item">
+          <h3><a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a></h3>
+          <p>A native Wayland desktop with a bottom taskbar, Start menu, and Settings app in warm flat Clay colours.</p>
+        </article>
+        <article class="item">
+          <h3><a href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a></h3>
+          <p>An early Linux phone shell with a tile Start screen and desktop handover when plugged into a monitor.</p>
+        </article>
+        <article class="item">
+          <h3><a href="https://github.com/kilnorg/kiln-apt">kiln-apt</a></h3>
+          <p>The APT package repository for Kiln packages and updates.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section class="box">
-      <h2>Status</h2>
-      <p>Kiln GNU/Linux is in early beta. Day-to-day development and testing happen in QEMU on ARM64; the x86_64 ISO builds from source, though it has not been widely tested on real hardware yet.</p>
-    </section>
-  </div>
-
-  <aside class="col">
-    <section class="box">
-      <h2>Get Started</h2>
-      <a class="side-btn" href="Linux/">Kiln GNU/Linux 26.11</a>
-      <a class="side-btn" href="https://github.com/kilnorg/kiln-gnu-linux/blob/beta/build/README.md">ISO Build Guide</a>
-      <p class="muted" style="font-size: 13px;">Early beta. Build instructions and source code live on GitHub.</p>
-    </section>
-
-    <section class="box">
-      <h2>At a Glance</h2>
-      <dl class="facts">
-        <dt>Base</dt><dd>Debian 13</dd>
-        <dt>Release</dt><dd>26.11 (beta)</dd>
-        <dt>Desktop</dt><dd>GlazeDE</dd>
-        <dt>License</dt><dd>MIT / Apache-2.0 / GPL</dd>
-      </dl>
-    </section>
-
-    <section class="box">
-      <h2>Links</h2>
-      <ul class="links-list">
-        <li><a href="https://github.com/kilnorg/kiln-gnu-linux">kiln-gnu-linux repository</a></li>
-        <li><a href="https://github.com/kilnorg/GlazeDE">GlazeDE repository</a></li>
-        <li><a href="https://github.com/kilnorg/Glaze-mobile">Glaze Mobile repository</a></li>
-        <li><a href="https://glaze.mandrusia.tech/">glaze.mandrusia.tech</a></li>
-        <li><a href="https://flow.mandrusia.tech/">flow.mandrusia.tech</a></li>
-      </ul>
-    </section>
-  </aside>
+  <section class="band">
+    <div class="wrap band-grid">
+      <h2>About Kiln</h2>
+      <div>
+        <p>Kiln is a small open-source project built around Debian 13. Debian supplies the kernel, system packages, and security updates, while we work on the desktop, default apps, and visual design.</p>
+        <p>Development happens in the open under the <a href="https://github.com/kilnorg">kilnorg</a> GitHub organisation. Everything is in early beta: ARM64 builds are tested in QEMU, and the x86_64 live ISO builds from source but still needs bare-metal testing.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap foot">
     <span>&copy; 2026 Kiln GNU/Linux. Based on Debian; not affiliated with the Debian Project.</span>
-    <span><a href="https://github.com/kilnorg">GitHub</a></span>
+    <div class="foot-links">
+      <a href="Linux/">Distribution</a>
+      <a href="https://glaze.mandrusia.tech/">Glaze</a>
+      <a href="https://flow.mandrusia.tech/">FlowDE</a>
+      <a href="https://github.com/kilnorg">GitHub</a>
+    </div>
   </div>
 </footer>
 </body>

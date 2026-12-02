@@ -13,123 +13,118 @@
 <link rel="canonical" href="https://kiln.mandrusia.tech/Linux/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#191917">
+<meta name="theme-color" content="#171614">
 <style>
   :root {
-    --bg: #191917;
-    --panel: #22211e;
-    --panel-alt: #2a2824;
-    --line: #36332e;
-    --ink: #f4f1ea;
-    --muted: #b0a99f;
+    --bg: #171614;
+    --surface: #21201d;
+    --line: #322f2a;
+    --ink: #f3efe6;
+    --muted: #a8a196;
     --accent: #d97757;
-    --accent-hover: #e68c6e;
+    --accent-hover: #e58c6e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font: 15px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; color: var(--accent-hover); }
+  a:hover { color: var(--accent-hover); text-decoration: underline; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .wrap { width: min(980px, calc(100% - 36px)); margin: 0 auto; }
+  .wrap { width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
 
-  header { background: #141412; border-bottom: 1px solid var(--line); }
+  header { border-bottom: 1px solid var(--line); }
   .topbar {
-    min-height: 58px;
+    min-height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 20px;
     flex-wrap: wrap;
-    padding: 8px 0;
+    padding: 10px 0;
   }
   .brand { display: inline-flex; align-items: center; }
   .brand img { height: 24px; width: auto; display: block; }
-  nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  nav a { color: var(--muted); font-size: 14px; padding: 6px 10px; border-radius: 4px; }
-  nav a:hover { color: var(--ink); background: var(--panel); text-decoration: none; }
-  nav a[aria-current="page"] { color: var(--ink); background: var(--panel-alt); }
+  nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  nav a { color: var(--muted); font-size: 14px; }
+  nav a:hover { color: var(--ink); text-decoration: none; }
+  nav a[aria-current="page"] { color: var(--ink); }
 
-  .banner { border-bottom: 1px solid var(--line); background: var(--panel); padding: 32px 0; }
-  h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
-  .tagline { margin: 0; color: var(--muted); font-size: 16px; max-width: 60ch; }
+  .hero { padding: 52px 0 40px; }
+  h1 { margin: 0 0 12px; font-size: clamp(32px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; }
+  .lead { margin: 0 0 24px; color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--accent);
+    color: #171614;
+    border: 1px solid var(--accent);
+  }
+  .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #171614; text-decoration: none; }
+  .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
 
-  .layout {
+  .band { border-top: 1px solid var(--line); padding: 40px 0; }
+  .band-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.85fr);
-    gap: 20px;
-    padding: 24px 0 40px;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px 48px;
     align-items: start;
   }
-  .col { display: flex; flex-direction: column; gap: 18px; }
-  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; }
-  .box h2 {
-    margin: 0 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .box p { margin: 0 0 11px; }
-  .box p:last-child { margin-bottom: 0; }
-  .box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-  .muted { color: var(--muted); }
+  .band h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .band p { margin: 0 0 14px; color: var(--muted); max-width: 64ch; }
+  .band p:last-child { margin-bottom: 0; }
 
-  .shot-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .tab {
-    background: var(--panel-alt);
+    background: var(--surface);
     color: var(--muted);
     border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 6px 12px;
+    border-radius: 3px;
+    padding: 7px 14px;
     font: 500 13px/1.2 inherit;
     cursor: pointer;
   }
   .tab:hover { color: var(--ink); }
-  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #191917; }
-  .shot-frame { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #141412; }
-  .shot-frame img { display: block; width: 100%; height: auto; }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #171614; }
+  .shot { border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: #11110f; }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+  .list li { border-top: 1px solid var(--line); padding-top: 12px; }
+  .list strong { display: block; font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+  .list span { font-size: 14px; color: var(--muted); }
 
   pre {
-    margin: 10px 0 0;
-    padding: 12px 14px;
-    background: #141412;
+    margin: 14px 0 0;
+    padding: 14px 16px;
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 3px;
     overflow-x: auto;
-    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color: #e9e4da;
-  }
-
-  .side-btn {
-    display: block;
-    text-align: center;
-    padding: 9px 12px;
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    font-weight: 500;
-    font-size: 14px;
-    margin-bottom: 10px;
+    font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     color: var(--ink);
   }
-  .side-btn:hover { background: var(--accent); color: #191917; text-decoration: none; }
-  .links-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
-  .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
-  .facts dt { color: var(--muted); }
-  .facts dd { margin: 0; text-align: right; }
 
-  footer { border-top: 1px solid var(--line); padding: 18px 0 32px; font-size: 13px; color: var(--muted); }
-  .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot-links a { color: var(--muted); }
+  .foot-links a:hover { color: var(--accent); }
 
-  @media (max-width: 780px) {
-    .layout { grid-template-columns: 1fr; }
+  @media (max-width: 820px) {
+    .band-grid, .list { grid-template-columns: 1fr; }
+    .hero { padding: 36px 0 28px; }
+    .band { padding: 30px 0; }
   }
 </style>
 </head>
@@ -147,89 +142,71 @@
   </div>
 </header>
 
-<section class="banner">
-  <div class="wrap">
-    <h1>Kiln GNU/Linux 26.11</h1>
-    <p class="tagline">A Debian 13 distribution with its own desktop environment, Glaze. Currently in early beta.</p>
-  </div>
-</section>
-
-<main class="wrap layout">
-  <div class="col">
-    <section class="box">
-      <h2>About</h2>
-      <p>Kiln GNU/Linux builds on Debian 13 for the kernel, core system packages, and security updates. On top of Debian, it ships the Glaze desktop environment and a matching set of everyday apps.</p>
-      <p>The goal is a straightforward desktop that feels familiar right away: a bottom taskbar, an alphabetical Start menu with pinned tiles, and a native Settings app.</p>
-    </section>
-
-    <section class="box" id="desktop">
-      <h2>Screenshots</h2>
-      <div class="shot-bar" role="tablist" aria-label="Desktop screenshots">
-        <button type="button" class="tab" role="tab" id="t-apps" aria-controls="p-apps" aria-selected="true">Start menu</button>
-        <button type="button" class="tab" role="tab" id="t-desk" aria-controls="p-desk" aria-selected="false">Desktop and terminal</button>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Kiln GNU/Linux 26.11</h1>
+      <p class="lead">A Debian 13 distribution with its own Wayland desktop environment, Glaze, and a matching set of everyday apps. Early beta.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/kilnorg/kiln-gnu-linux/blob/beta/build/README.md">Read ISO build guide</a>
+        <a class="btn secondary" href="https://github.com/kilnorg/kiln-gnu-linux">Browse source</a>
       </div>
-      <div class="shot-frame" role="tabpanel" id="p-apps" aria-labelledby="t-apps">
-        <img src="assets/applications.webp" alt="Glaze Start menu showing an alphabetical app list and pinned terracotta tiles" width="1280" height="865">
-      </div>
-      <div class="shot-frame" role="tabpanel" id="p-desk" aria-labelledby="t-desk" hidden>
-        <img src="assets/desktop.webp" alt="Kiln GNU/Linux running the Glaze desktop in QEMU with a terminal open" width="1281" height="866">
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="box">
-      <h2>What Is Included</h2>
-      <ul>
-        <li>Debian 13 base system with standard APT package management.</li>
-        <li>Glaze desktop environment (panel, Start menu, window manager, and Settings app).</li>
-        <li>Themed everyday apps: Files, Terminal, Text, Calculator, Monitor, Viewer, and Kiln Store.</li>
-        <li>Live-build recipe and helper scripts for building an x86_64 live ISO.</li>
+  <section class="band" id="desktop">
+    <div class="wrap band-grid">
+      <h2>The desktop</h2>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Desktop screenshots">
+          <button type="button" class="tab" role="tab" id="t-apps" aria-controls="p-apps" aria-selected="true">Start menu</button>
+          <button type="button" class="tab" role="tab" id="t-desk" aria-controls="p-desk" aria-selected="false">Desktop and terminal</button>
+        </div>
+        <div class="shot" role="tabpanel" id="p-apps" aria-labelledby="t-apps">
+          <img src="assets/applications.webp" alt="Glaze Start menu showing an alphabetical app list and pinned terracotta tiles" width="1280" height="865">
+        </div>
+        <div class="shot" role="tabpanel" id="p-desk" aria-labelledby="t-desk" hidden>
+          <img src="assets/desktop.webp" alt="Kiln GNU/Linux running the Glaze desktop in QEMU with a terminal open" width="1281" height="866">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-grid">
+      <h2>What ships in Kiln</h2>
+      <ul class="list">
+        <li><strong>Debian 13 base</strong><span>Standard Debian kernel, system packages, APT package manager, and security updates.</span></li>
+        <li><strong>Glaze desktop</strong><span>Bottom taskbar, alphabetical Start menu with pinned tiles, window manager, and Settings app.</span></li>
+        <li><strong>Everyday apps</strong><span>Themed versions of Files, Terminal, Text, Calculator, Monitor, Viewer, and Kiln Store.</span></li>
+        <li><strong>Live ISO recipe</strong><span>Build scripts for assembling an x86_64 live image directly from the repository.</span></li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="box" id="build">
-      <h2>Status and Building</h2>
-      <p>Kiln is a young hobby project and hasn't had wide testing yet. The ARM64 build is tested regularly in QEMU; the x86_64 live ISO builds from source but has not been verified on bare-metal hardware yet.</p>
-      <p>If you want to try building it or inspect the recipes, clone the repository and follow the build guide:</p>
-      <pre>git clone https://github.com/kilnorg/kiln-gnu-linux.git
+  <section class="band" id="build">
+    <div class="wrap band-grid">
+      <h2>Beta status</h2>
+      <div>
+        <p>Kiln is a young hobby project and prebuilt ISOs are not published yet. ARM64 builds are tested regularly in QEMU; the x86_64 ISO builds from source, though it has not been verified on bare-metal hardware yet.</p>
+        <p>Clone the repository and read <code>build/README.md</code> if you want to build an image or report a bug:</p>
+        <pre>git clone https://github.com/kilnorg/kiln-gnu-linux.git
 cd kiln-gnu-linux
 cat build/README.md</pre>
-    </section>
-  </div>
-
-  <aside class="col">
-    <section class="box">
-      <h2>Get Kiln</h2>
-      <a class="side-btn" href="https://github.com/kilnorg/kiln-gnu-linux/blob/beta/build/README.md">Read ISO Build Guide</a>
-      <a class="side-btn" href="https://github.com/kilnorg/kiln-gnu-linux">Browse Source Code</a>
-      <p class="muted" style="font-size: 13px;">Prebuilt ISOs are not published yet while the beta is being tested. Please report any issues on GitHub.</p>
-    </section>
-
-    <section class="box">
-      <h2>Release Info</h2>
-      <dl class="facts">
-        <dt>Version</dt><dd>26.11 (early beta)</dd>
-        <dt>Base</dt><dd>Debian 13</dd>
-        <dt>Desktop</dt><dd>GlazeDE</dd>
-        <dt>Tested on</dt><dd>QEMU ARM64</dd>
-      </dl>
-    </section>
-
-    <section class="box">
-      <h2>Links</h2>
-      <ul class="links-list">
-        <li><a href="https://glaze.mandrusia.tech/desktop/">GlazeDE desktop site</a></li>
-        <li><a href="https://github.com/kilnorg/kiln-apt">kiln-apt package repo</a></li>
-        <li><a href="https://github.com/kilnorg/kiln-gnu-linux/issues">Report a bug</a></li>
-        <li><a href="../">Kiln organisation home</a></li>
-      </ul>
-    </section>
-  </aside>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap foot">
     <span>&copy; 2026 Kiln GNU/Linux. Based on Debian; not affiliated with the Debian Project.</span>
-    <span><a href="https://github.com/kilnorg/kiln-gnu-linux">Source on GitHub</a></span>
+    <div class="foot-links">
+      <a href="../">Kiln org</a>
+      <a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a>
+      <a href="https://github.com/kilnorg/kiln-apt">kiln-apt</a>
+      <a href="https://github.com/kilnorg/kiln-gnu-linux">GitHub</a>
+    </div>
   </div>
 </footer>
 
