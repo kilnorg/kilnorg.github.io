@@ -6,8 +6,8 @@
   --line: #e2dccf;
   --fg: #2b2926;
   --muted: #6b655c;
-  --clay: #d97757;
-  --link: #a54d2b;
+  --clay: #d33a26;
+  --link: #b52f1d;
   --code: #efeadf;
   --measure: 44rem;
 }
@@ -18,7 +18,7 @@
     --line: #34312b;
     --fg: #f1ece2;
     --muted: #a59e92;
-    --link: #e8906f;
+    --link: #f07a64;
     --code: #24221f;
   }
 }
@@ -73,7 +73,7 @@ p, ul, ol, dl, pre, table, figure { margin: 0 0 16px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
 .btn { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 4px; color: var(--fg); text-decoration: none; font-size: 15px; font-weight: 500; }
 .btn:hover { border-color: var(--clay); }
-.btn.main { background: var(--clay); border-color: var(--clay); color: #1d1b19; }
+.btn.main { background: var(--clay); border-color: var(--clay); color: #fff; }
 .btn.main:hover { filter: brightness(1.06); }
 
 figure.shot { margin: 28px 0; }
