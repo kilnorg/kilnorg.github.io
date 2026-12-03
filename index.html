@@ -20,7 +20,7 @@
       <a href="./" aria-current="page">Home</a>
       <a href="Linux/">Distribution</a>
       <a href="https://glaze.mandrusia.tech/">Glaze</a>
-      <a href="taoci-apt/">APT repository</a>
+      <a href="https://repo.taocilinux.org/">APT repository</a>
       <a href="https://github.com/taocilinux">GitHub</a>
     </nav>
   </div>
@@ -40,7 +40,7 @@
   <div><span class="n" id="s-pkgs">–</span><span class="l">packages in the APT repository</span></div>
   <div><span class="n" id="s-apt">–</span><span class="l">since the APT repository was updated</span></div>
 </section>
-<p class="note stats-src">Live from the <a href="https://github.com/taocilinux">GitHub organisation</a> and the <a href="taoci-apt/">APT repository</a>.</p>
+<p class="note stats-src">Live from the <a href="https://github.com/taocilinux">GitHub organisation</a> and the <a href="https://repo.taocilinux.org/">APT repository</a>.</p>
 </div>
 <figure class="shot">
   <img src="Linux/assets/desktop.webp" alt="Taoci GNU/Linux running the Glaze desktop in QEMU, with a terminal open" width="1275" height="793">
@@ -52,7 +52,7 @@
   <li><h3><a href="Linux/">Taoci GNU/Linux</a></h3><p>Debian 13 with Glaze preinstalled, a set of themed apps and a live ISO build script.</p></li>
   <li><h3><a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a></h3><p>Wayland desktop with a bottom taskbar, a Start menu and a GTK4 Settings app.</p></li>
   <li><h3><a href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a></h3><p>Early phone shell with a tile Start screen. It hands over to GlazeDE when docked.</p></li>
-  <li><h3><a href="taoci-apt/">APT repository</a></h3><p>Signed Debian repository for Taoci packages, trixie, amd64 and arm64.</p></li>
+  <li><h3><a href="https://repo.taocilinux.org/">APT repository</a></h3><p>Signed Debian repository for Taoci packages: forky (testing) and trixie, amd64 and arm64.</p></li>
 </ul>
 <h2>About</h2>
 <p>Taoci is a small open-source project. Debian provides the kernel, the system packages and security updates. We work on the desktop, the default apps and how it all looks.</p>
@@ -65,7 +65,7 @@
     <nav aria-label="Footer">
       <a href="Linux/">Distribution</a>
       <a href="https://glaze.mandrusia.tech/">Glaze</a>
-      <a href="taoci-apt/">APT repository</a>
+      <a href="https://repo.taocilinux.org/">APT repository</a>
       <a href="https://github.com/taocilinux">GitHub</a>
     </nav>
   </div>
@@ -100,10 +100,10 @@
     $('s-last').textContent = ago(v.last);
     $('s-last-l').textContent = 'since the last commit (' + v.repo + ')';
   }, function () {});
-  fetch('taoci-apt/dists/trixie/main/binary-amd64/Packages').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+  fetch('taoci-apt/dists/forky/main/binary-amd64/Packages').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
     $('s-pkgs').textContent = (t.match(/^Package:/gm) || []).length;
   }, function () {});
-  fetch('taoci-apt/dists/trixie/Release').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+  fetch('taoci-apt/dists/forky/Release').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
     var d = /^Date: (.+)$/m.exec(t); if (d) $('s-apt').textContent = ago(Date.parse(d[1]));
   }, function () {});
 })();
