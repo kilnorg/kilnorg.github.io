@@ -33,6 +33,13 @@
   <div><dt>Desktop</dt><dd>GlazeDE</dd></div>
 </dl>
 <p class="actions"><a class="btn main" href="Linux/">About the distribution</a> <a class="btn" href="https://github.com/taocilinux">Source on GitHub</a></p>
+<section class="stats" aria-label="Project activity">
+  <div><span class="n" id="s-commits">–</span><span class="l">commits in the last 30 days</span></div>
+  <div><span class="n" id="s-last">–</span><span class="l" id="s-last-l">since the last commit</span></div>
+  <div><span class="n" id="s-pkgs">–</span><span class="l">packages in the APT repository</span></div>
+  <div><span class="n" id="s-apt">–</span><span class="l">since the APT repository was updated</span></div>
+</section>
+<p class="note stats-src">Live from the <a href="https://github.com/taocilinux">GitHub organisation</a> and the <a href="taoci-apt/">APT repository</a>.</p>
 </div>
 <figure class="shot">
   <img src="Linux/assets/desktop.webp" alt="Taoci GNU/Linux running the Glaze desktop in QEMU, with a terminal open" width="1275" height="793">
@@ -62,5 +69,43 @@
     </nav>
   </div>
 </footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function ago(t) {
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 60) return m + ' min';
+    var h = Math.round(m / 60); if (h < 48) return h + ' h';
+    return Math.round(h / 24) + ' days';
+  }
+  function cached(key, ttl, load) {
+    try { var c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.t < ttl) return Promise.resolve(c.v); } catch (e) {}
+    return load().then(function (v) { try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {} return v; });
+  }
+  var gh = function (u) { return fetch('https://api.github.com/' + u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
+  cached('taoci-gh', 600000, function () {
+    var since = new Date(Date.now() - 30 * 864e5).toISOString();
+    return gh('orgs/taocilinux/repos?per_page=100&type=public').then(function (repos) {
+      repos = repos.filter(function (r) { return !r.archived && !r.fork; });
+      var last = repos.reduce(function (a, r) { return Date.parse(r.pushed_at) > Date.parse(a.pushed_at) ? r : a; });
+      return Promise.all(repos.map(function (r) {
+        return gh('repos/taocilinux/' + r.name + '/commits?per_page=100&since=' + since).then(function (c) { return c.length; }, function () { return 0; });
+      })).then(function (n) {
+        return { commits: n.reduce(function (a, b) { return a + b; }, 0), last: Date.parse(last.pushed_at), repo: last.name };
+      });
+    });
+  }).then(function (v) {
+    $('s-commits').textContent = v.commits >= 100 * 8 ? v.commits + '+' : v.commits;
+    $('s-last').textContent = ago(v.last);
+    $('s-last-l').textContent = 'since the last commit (' + v.repo + ')';
+  }, function () {});
+  fetch('taoci-apt/dists/trixie/main/binary-amd64/Packages').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+    $('s-pkgs').textContent = (t.match(/^Package:/gm) || []).length;
+  }, function () {});
+  fetch('taoci-apt/dists/trixie/Release').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+    var d = /^Date: (.+)$/m.exec(t); if (d) $('s-apt').textContent = ago(Date.parse(d[1]));
+  }, function () {});
+})();
+</script>
 </body>
 </html>
