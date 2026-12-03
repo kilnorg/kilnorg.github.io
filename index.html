@@ -36,7 +36,7 @@
 </dl>
 <p class="actions"><a class="btn main" href="Linux/">About the distribution</a> <a class="btn" href="https://github.com/taocilinux">Source on GitHub</a></p>
 <section class="stats" aria-label="Project activity">
-  <div><span class="n" id="s-commits">–</span><span class="l">commits in the last 30 days</span></div>
+  <div><span class="n" id="s-commits">–</span><span class="l">commits in the last 30 days</span><span class="sub" id="s-total"></span></div>
   <div><span class="n" id="s-last">–</span><span class="l" id="s-last-l">since the last commit</span></div>
   <div><span class="n" id="s-pkgs">–</span><span class="l">packages in the APT repository</span></div>
   <div><span class="n" id="s-apt">–</span><span class="l">since the APT repository was updated</span></div>
@@ -50,9 +50,9 @@
 <div class="prose">
 <h2>Projects</h2>
 <ul class="cards">
-  <li><h3><a href="Linux/">Taoci GNU/Linux</a></h3><p>Debian 13 with Glaze preinstalled, a set of themed apps and a live ISO build script.</p></li>
+  <li><h3><a href="Linux/">Taoci GNU/Linux</a></h3><p>Debian 13 with Glaze preinstalled, themed apps and a script that builds the live ISO.</p></li>
   <li><h3><a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a></h3><p>Wayland desktop with a bottom taskbar, a Start menu and a GTK4 Settings app.</p></li>
-  <li><h3><a href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a></h3><p>Early phone shell with a tile Start screen. It hands over to GlazeDE when docked.</p></li>
+  <li><h3><a href="https://github.com/taocilinux/raku">Raku</a></h3><p>Phone and tablet shell, in early development. It replaces Glaze Mobile.</p></li>
   <li><h3><a href="https://repo.taocilinux.org/">APT repository</a></h3><p>Signed Debian repository for Taoci packages: forky (testing) and trixie, amd64 and arm64.</p></li>
 </ul>
 <h2>About</h2>
@@ -80,26 +80,12 @@
     var h = Math.round(m / 60); if (h < 48) return h + ' h';
     return Math.round(h / 24) + ' days';
   }
-  function cached(key, ttl, load) {
-    try { var c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.t < ttl) return Promise.resolve(c.v); } catch (e) {}
-    return load().then(function (v) { try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {} return v; });
-  }
-  var gh = function (u) { return fetch('https://api.github.com/' + u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
-  cached('taoci-gh', 600000, function () {
-    var since = new Date(Date.now() - 30 * 864e5).toISOString();
-    return gh('orgs/taocilinux/repos?per_page=100&type=public').then(function (repos) {
-      repos = repos.filter(function (r) { return !r.archived && !r.fork; });
-      var last = repos.reduce(function (a, r) { return Date.parse(r.pushed_at) > Date.parse(a.pushed_at) ? r : a; });
-      return Promise.all(repos.map(function (r) {
-        return gh('repos/taocilinux/' + r.name + '/commits?per_page=100&since=' + since).then(function (c) { return c.length; }, function () { return 0; });
-      })).then(function (n) {
-        return { commits: n.reduce(function (a, b) { return a + b; }, 0), last: Date.parse(last.pushed_at), repo: last.name };
-      });
-    });
-  }).then(function (v) {
-    $('s-commits').textContent = v.commits >= 100 * 8 ? v.commits + '+' : v.commits;
-    $('s-last').textContent = ago(v.last);
-    $('s-last-l').textContent = 'since the last commit (' + v.repo + ')';
+  // stats.json is written hourly by the Pages workflow (scripts/stats.py).
+  fetch('stats.json').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (v) {
+    $('s-commits').textContent = v.commits_30d.toLocaleString('en');
+    $('s-total').textContent = v.commits_total.toLocaleString('en') + ' in total, across ' + v.repos + ' repositories';
+    $('s-last').textContent = ago(Date.parse(v.last_push));
+    $('s-last-l').textContent = 'since the last commit (' + v.last_repo + ')';
   }, function () {});
   fetch('taoci-apt/dists/forky/main/binary-amd64/Packages').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
     $('s-pkgs').textContent = (t.match(/^Package:/gm) || []).length;
