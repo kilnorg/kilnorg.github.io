@@ -1,7 +1,7 @@
-# Kiln GNU/Linux website
+# Taoci GNU/Linux website
 
-- Organisation: https://kiln.mandrusia.tech/
-- Linux distribution: https://kiln.mandrusia.tech/Linux/
-- Source: https://github.com/kilnorg
+- Organisation: https://taocilinux.org/
+- Linux distribution: https://taocilinux.org/Linux/
+- Source: https://github.com/taocilinux
 
 One lightweight homepage; the Linux page retains the full distribution site.
