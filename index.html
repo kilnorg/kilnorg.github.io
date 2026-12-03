@@ -4,236 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taoci GNU/Linux</title>
-<meta name="description" content="Taoci GNU/Linux is a Debian 13 distribution paired with the Glaze desktop environment and an early Linux phone shell.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Taoci GNU/Linux">
-<meta property="og:description" content="A Debian 13 Linux distribution paired with the Glaze desktop and mobile shell.">
-<meta property="og:url" content="https://taocilinux.org/">
-<meta property="og:image" content="https://taocilinux.org/Linux/assets/desktop.webp">
+<meta name="description" content="Taoci GNU/Linux is a Debian 13 distribution with its own desktop, Glaze.">
 <link rel="canonical" href="https://taocilinux.org/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#171614">
-<style>
-  :root {
-    --bg: #171614;
-    --surface: #21201d;
-    --line: #322f2a;
-    --ink: #f3efe6;
-    --muted: #a8a196;
-    --accent: #d97757;
-    --accent-hover: #e58c6e;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { color: var(--accent-hover); text-decoration: underline; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .wrap { width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
-
-  header { border-bottom: 1px solid var(--line); }
-  .topbar {
-    min-height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding: 10px 0;
-  }
-  .brand { display: inline-flex; align-items: center; }
-  .brand img { height: 24px; width: auto; display: block; }
-  nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  nav a { color: var(--muted); font-size: 14px; }
-  nav a:hover { color: var(--ink); text-decoration: none; }
-  nav a[aria-current="page"] { color: var(--ink); }
-
-  .hero { padding: 56px 0 48px; }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 40px;
-    align-items: center;
-  }
-  h1 {
-    margin: 0 0 14px;
-    font-size: clamp(32px, 4.4vw, 46px);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-    font-weight: 600;
-  }
-  .lead { margin: 0 0 24px; color: var(--muted); font-size: 17px; max-width: 46ch; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 18px;
-    border-radius: 3px;
-    font-size: 14px;
-    font-weight: 500;
-    background: var(--accent);
-    color: #171614;
-    border: 1px solid var(--accent);
-  }
-  .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #171614; text-decoration: none; }
-  .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
-  .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
-  .meta-row {
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .meta-row strong { display: block; color: var(--ink); font-weight: 500; font-size: 14px; margin-top: 2px; }
-  .shot {
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    overflow: hidden;
-    background: #11110f;
-  }
-  .shot img { display: block; width: 100%; height: auto; }
-
-  .band {
-    border-top: 1px solid var(--line);
-    padding: 40px 0;
-  }
-  .band-grid {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 24px 48px;
-    align-items: start;
-  }
-  .band h2 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-  .band p { margin: 0 0 14px; color: var(--muted); max-width: 64ch; }
-  .band p:last-child { margin-bottom: 0; }
-
-  .items {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 36px;
-  }
-  .item {
-    border-top: 2px solid var(--line);
-    padding-top: 14px;
-  }
-  .item:first-child { border-top-color: var(--accent); }
-  .item h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
-  .item h3 a { color: var(--ink); }
-  .item h3 a:hover { color: var(--accent); }
-  .item p { margin: 0; font-size: 14px; color: var(--muted); }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 24px 0 40px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
-  .foot-links a { color: var(--muted); }
-  .foot-links a:hover { color: var(--accent); }
-
-  @media (max-width: 820px) {
-    .hero-grid, .band-grid, .items { grid-template-columns: 1fr; }
-    .hero { padding: 36px 0 32px; }
-    .band { padding: 30px 0; }
-  }
-</style>
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header>
-  <div class="wrap topbar">
-    <a class="brand" href="/" aria-label="Taoci GNU/Linux home"><img src="assets/taoci-lockup.svg" alt="Taoci GNU/Linux"></a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><picture><source srcset="assets/taoci-lockup-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/taoci-lockup.svg" alt="Taoci GNU/Linux" width="139" height="28"></picture></a>
     <nav aria-label="Main">
-      <a href="/" aria-current="page">Home</a>
-      <a href="Linux/">Taoci Linux</a>
-      <a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a>
-      <a href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a>
+      <a href="./" aria-current="page">Home</a>
+      <a href="Linux/">Distribution</a>
+      <a href="https://glaze.mandrusia.tech/">Glaze</a>
+      <a href="taoci-apt/">APT repository</a>
       <a href="https://github.com/taocilinux">GitHub</a>
     </nav>
   </div>
 </header>
-
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Taoci GNU/Linux</h1>
-        <p class="lead">A Debian 13 distribution paired with Glaze, our own desktop environment and an early Linux phone shell.</p>
-        <div class="actions">
-          <a class="btn" href="Linux/">Open Taoci Linux</a>
-          <a class="btn secondary" href="https://github.com/taocilinux">View GitHub</a>
-        </div>
-        <div class="meta-row">
-          <div>Base<strong>Debian 13</strong></div>
-          <div>Release<strong>26.11 early beta</strong></div>
-          <div>Desktop<strong>GlazeDE</strong></div>
-        </div>
-      </div>
-      <div class="shot">
-        <img src="Linux/assets/desktop.webp" alt="Taoci GNU/Linux running the Glaze desktop in QEMU" width="1281" height="866">
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap band-grid">
-      <h2>Projects</h2>
-      <div class="items">
-        <article class="item">
-          <h3><a href="Linux/">Taoci GNU/Linux 26.11</a></h3>
-          <p>Debian 13 underneath with Glaze preinstalled, themed everyday apps, and a live ISO build recipe.</p>
-        </article>
-        <article class="item">
-          <h3><a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a></h3>
-          <p>A native Wayland desktop with a bottom taskbar, Start menu, and Settings app in warm flat Clay colours.</p>
-        </article>
-        <article class="item">
-          <h3><a href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a></h3>
-          <p>An early Linux phone shell with a tile Start screen and desktop handover when plugged into a monitor.</p>
-        </article>
-        <article class="item">
-          <h3><a href="https://github.com/taocilinux/taoci-apt">taoci-apt</a></h3>
-          <p>The APT package repository for Taoci packages and updates.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap band-grid">
-      <h2>About Taoci</h2>
-      <div>
-        <p>Taoci is a small open-source project built around Debian 13. Debian supplies the kernel, system packages, and security updates, while we work on the desktop, default apps, and visual design.</p>
-        <p>Development happens in the open under the <a href="https://github.com/taocilinux">taocilinux</a> GitHub organisation. Everything is in early beta: ARM64 builds are tested in QEMU, and the x86_64 live ISO builds from source but still needs bare-metal testing.</p>
-      </div>
-    </div>
-  </section>
+<div class="prose">
+<h1>Taoci GNU/Linux</h1>
+<p class="lead">A Debian 13 distribution with its own desktop, Glaze. The name is the Chinese word for ceramics, 陶瓷.</p>
+<dl class="facts">
+  <div><dt>Base</dt><dd>Debian 13</dd></div>
+  <div><dt>Release</dt><dd>26.11, early beta</dd></div>
+  <div><dt>Desktop</dt><dd>GlazeDE</dd></div>
+</dl>
+<p class="actions"><a class="btn main" href="Linux/">About the distribution</a> <a class="btn" href="https://github.com/taocilinux">Source on GitHub</a></p>
+</div>
+<figure class="shot">
+  <img src="Linux/assets/desktop.webp" alt="Taoci GNU/Linux running the Glaze desktop in QEMU, with a terminal open" width="1275" height="793">
+  <figcaption>Glaze on the ARM64 build, running in QEMU.</figcaption>
+</figure>
+<div class="prose">
+<h2>Projects</h2>
+<ul class="cards">
+  <li><h3><a href="Linux/">Taoci GNU/Linux</a></h3><p>Debian 13 with Glaze preinstalled, a set of themed apps and a live ISO build script.</p></li>
+  <li><h3><a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a></h3><p>Wayland desktop with a bottom taskbar, a Start menu and a GTK4 Settings app.</p></li>
+  <li><h3><a href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile</a></h3><p>Early phone shell with a tile Start screen. It hands over to GlazeDE when docked.</p></li>
+  <li><h3><a href="taoci-apt/">APT repository</a></h3><p>Signed Debian repository for Taoci packages, trixie, amd64 and arm64.</p></li>
+</ul>
+<h2>About</h2>
+<p>Taoci is a small open-source project. Debian provides the kernel, the system packages and security updates. We work on the desktop, the default apps and how it all looks.</p>
+<p>Everything is in early beta. ARM64 builds are tested in QEMU. The x86_64 live ISO builds from source but has not been tried on real hardware yet. Development happens in the <a href="https://github.com/taocilinux">taocilinux</a> organisation on GitHub.</p>
+</div>
 </main>
-
 <footer>
-  <div class="wrap foot">
-    <span>&copy; 2026 Taoci GNU/Linux. Based on Debian; not affiliated with the Debian Project.</span>
-    <div class="foot-links">
+  <div class="foot-in">
+    <span>&copy; 2026 Taoci GNU/Linux. Based on Debian, not affiliated with the Debian Project.</span>
+    <nav aria-label="Footer">
       <a href="Linux/">Distribution</a>
       <a href="https://glaze.mandrusia.tech/">Glaze</a>
-      <a href="https://flow.mandrusia.tech/">FlowDE</a>
+      <a href="taoci-apt/">APT repository</a>
       <a href="https://github.com/taocilinux">GitHub</a>
-    </div>
+    </nav>
   </div>
 </footer>
 </body>
